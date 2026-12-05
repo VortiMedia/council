@@ -34,7 +34,7 @@ It starts from Andrej Karpathy's [llm-council](https://github.com/karpathy/llm-c
 | A failed model | Dropped | Retried on the seat's next model. A seat that still fails is listed with its errors |
 | Seats | OpenRouter models | Any command: the CLIs you are already signed in to, or a script |
 
-Its README calls it "99% vibe coded" and a weekend project. council is the same idea made small enough to run on a real decision, with a count you can check by hand.
+Its README says it "was 99% vibe coded as a fun Saturday hack". council is the same idea made small enough to run on a real decision, with a count you can check by hand.
 
 The reasons for each choice, and what the research behind them does and does not show, are in [docs/design.md](docs/design.md).
 
