@@ -1,0 +1,22 @@
+{
+  "seats": {
+    "claude": {
+      "command": ["claude", "-p", "--model", "{model}", "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--system-prompt", "You are one seat on a council. You have no tools. Answer the prompt with one JSON object and nothing else."],
+      "stdin": true,
+      "models": ["claude-sonnet-5-5", "claude-haiku-5-5"]
+    },
+    "codex": {
+      "command": ["codex", "exec", "-m", "{model}", "-s", "read-only", "--skip-git-repo-check", "-o", "{answer_file}", "-"],
+      "stdin": true,
+      "models": ["gpt-6.2-sol", "gpt-6-luna"]
+    },
+    "gemini": {
+      "command": ["agy", "-p", "{prompt}", "--model", "{model}", "--mode", "plan", "--print-timeout", "{timeout}s"],
+      "models": ["Gemini 4 Hydrogen (Low)", "Gemini 4 Carbon (Low)"]
+    },
+    "grok": {
+      "command": ["grok", "--prompt-file", "{prompt_file}", "-m", "{model}", "--disable-web-search", "--no-memory", "--no-subagents", "--max-turns", "1"],
+      "models": ["grok-4.7-build-fast", "grok-4.7"]
+    }
+  }
+}
