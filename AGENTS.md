@@ -1,6 +1,6 @@
 # AGENTS.md
 
-council is one agent skill, `skills/council`, and two small scripts that ask several models one question and count their rankings. The seat layer and the count ran for real with four model CLIs on macOS. It has not run in Codex.
+council is one agent skill, `skills/council`, and two small scripts that ask several models one question and count their rankings. The seat layer and the count ran for real with four model CLIs on macOS, and the skill ran once in Claude Code. It has not run in Codex.
 
 Pick one branch:
 

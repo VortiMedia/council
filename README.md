@@ -233,7 +233,8 @@ A file with the wrong shape is refused with exit code 2 and a message that names
 | A run with no options, four seats | proven | 31.3 seconds. The winning answer came back word for word |
 | The fallback | proven | One seat answered from its next model, one seat with only missing model names was listed with both errors, and the other three ballots were counted |
 | `council.py`, `seats.py`, `scripts/install.sh`, the skill file | tested | 31 tests pass on macOS with Python 3.9.6 and 3.14.5. The tests call no model. The seats are a stand-in program named in a real seats file, so the seat layer runs as it does for a model |
-| Quick start from a fresh clone | PENDING | |
+| Quick start from a fresh clone | proven | 2026-12-04, macOS, in a clean home folder that held only the model CLIs' sign-ins. `install.sh` linked both skill folders and the 31 tests passed. The first `--check` exited 3: the plain `claude` binary was not signed in there, and neither was `agy`. With the `claude` seat pointed at the wrapper, the first run counted three ballots in 120.6 seconds, `2 of 3 ballots put split first`, and listed the `gemini` seat with its sign-in error. With the `gemini` seat deleted, `--check` exited 0 |
+| The skill in Claude Code | proven | Claude Code 2.1.334, Sonnet, the same clean home with three seats. Asked in plain words for a council on two options, the agent wrote the question and option files, ran `council.py`, and reported the winner, the agreement line, each seat's reason word for word and the receipt path. One run |
 | Any seat through the plain `claude` binary, without the wrapper | not run | |
 | Linux with real models | not run | CI runs the tests on Ubuntu |
 | The skill invoked from inside Codex | not run | `install.sh` links the Codex skill folder, and nothing has used it |
@@ -303,6 +304,7 @@ Command line, from `council.py --help`: `--question-file PATH|-`, `--context-fil
 - A prompt goes to every seat's provider. See [SECURITY.md](SECURITY.md).
 - Each call may run for 240 seconds, and a seat may try its next model, so give a run a 10-minute limit.
 - Linux with real models, a council of more than four seats, and the Codex skill folder have not run.
+- The skill has run once in Claude Code. A seat whose CLI waits for a sign-in costs the run that wait: `agy` waited 60 seconds per model before it failed.
 - The verdict is advice. Spending money, sending a message and changing production still need a person's yes.
 
 ## License
