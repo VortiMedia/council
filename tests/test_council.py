@@ -62,7 +62,7 @@ class TallyTest(unittest.TestCase):
     def test_options_level_on_both_counts_have_no_winner(self):
         rows, winner, tied = council.tally({"a": ["x", "y"], "b": ["y", "x"]}, ["y", "x"])
         self.assertIsNone(winner)
-        self.assertEqual(tied, ["y", "x"])  # the caller's order, never a pick
+        self.assertEqual(tied, ["y", "x"])
         self.assertEqual([row["id"] for row in rows], ["y", "x"])
 
     def test_a_ballot_may_leave_an_id_out_and_an_unranked_id_goes_last(self):
@@ -153,7 +153,7 @@ class RunTest(unittest.TestCase):
         self.assertTrue(all("CONTEXT\nThe job takes 40 minutes." in call["prompt"] for call in self.calls()))
 
     def test_a_failed_model_and_a_bad_ballot_move_the_seat_to_its_next_model(self):
-        self.play(one__m2__rank=ballot("queue", "cron", "timer"),  # m1 has no plan: it fails
+        self.play(one__m2__rank=ballot("queue", "cron", "timer"),
                   two__m1__rank=ballot("queue", "queue", "cron"), two__m2__rank=ballot("queue", "timer", "cron"),
                   three__rank=ballot("cron", "queue", "timer"))
         code, result, _ = self.run_council()
@@ -200,9 +200,9 @@ class RunTest(unittest.TestCase):
         code, result, _ = self.run_council(options=None)
         self.assertEqual(code, 0)
         self.assertEqual((result["mode"], result["winner"], result["winner_seat"], result["answer"]), ("answer", "A", "one", "Use the queue."))
-        self.assertEqual(result["agreement"], "2 of 2 ballots put A first")  # seat one was not shown A, its own
+        self.assertEqual(result["agreement"], "2 of 2 ballots put A first")
         ranked = {call["seat"]: call["prompt"].rsplit("exactly once: ", 1)[1] for call in self.calls() if call["stage"] == "rank"}
-        self.assertEqual(ranked, {"one": "B, C", "two": "C, A", "three": "A, B"})  # no seat is shown its own answer
+        self.assertEqual(ranked, {"one": "B, C", "two": "C, A", "three": "A, B"})
         self.assertEqual(len(self.calls()), 6)
 
     def test_the_receipt_holds_the_question_and_the_verdict(self):

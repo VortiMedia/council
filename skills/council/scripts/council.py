@@ -29,9 +29,9 @@ import seats as seat_layer  # noqa: E402
 from seats import ConfigError, CouncilError  # noqa: E402
 
 TIMEOUT = seat_layer.TIMEOUT
-WORDS = 250  # the length a seat's own answer is held to in `answer`
+WORDS = 250
 QUORUM = 2
-LETTERS = string.ascii_uppercase  # the ids of the seats' answers in `answer`
+LETTERS = string.ascii_uppercase
 INTRO = ("You are one seat on a council of different AI models. Every seat answers alone and code counts the votes, so say what "
          "you think is right, not what you expect the others to say. Judge only from the text below.")
 CHECK_PROMPT = 'Answer with only this JSON: {"ok": true}'
@@ -132,7 +132,7 @@ def counted(rows, ids):
     if len(ballots) < QUORUM:
         raise CouncilError(f"fewer than {QUORUM} seats returned a ballot ({errors(rows)})")
     order, winner, tied = tally(ballots, ids)
-    held = [ranking for ranking in ballots.values() if winner in ranking]  # a seat's ballot leaves its own answer out
+    held = [ranking for ranking in ballots.values() if winner in ranking]
     firsts = sum(1 for ranking in held if ranking[0] == winner)
     return {"winner": winner, "tied": tied, "order": order, "ballots": rows,
             "agreement": f"{firsts} of {len(held)} ballots put {winner} first" if winner else f"no winner: {', '.join(tied)} are level"}
@@ -276,7 +276,7 @@ def main(argv=None):
         question = read_text(args.question_file).strip()
         context = read_text(args.context_file).strip() if args.context_file else ""
         result = rank(question, options, seats, context, args.timeout) if options else answer(question, seats, context, args.timeout)
-    except (ValueError, OSError) as exc:  # ConfigError is a ValueError: a file that cannot be read, or a request that cannot be counted
+    except (ValueError, OSError) as exc:
         print(f"council: {exc}", file=sys.stderr)
         return 2
     except CouncilError as exc:

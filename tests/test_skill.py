@@ -9,7 +9,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 
 import seats  # noqa: E402
 
-MAX_BODY_LINES = 120  # a skill is standing context once it loads
+MAX_BODY_LINES = 120
 
 
 class SkillFileTest(unittest.TestCase):

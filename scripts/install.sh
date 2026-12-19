@@ -1,19 +1,9 @@
 #!/usr/bin/env bash
-# Link skills/council into the skill folder of each agent tool found on this machine:
-# ~/.claude/skills (Claude Code) and ~/.agents/skills (Codex).
-#
-# Usage:
-#   scripts/install.sh              create or repair the links
-#   scripts/install.sh --uninstall  remove only the links that point into this repo
-#
-# You can run it more than once. It never overwrites a real file or folder,
-# and it never touches the seats file or the receipts. It exits 1 if it refused anything.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 src="$repo/skills/council"
 
-# "<folder that shows the tool is installed>:<its skill root>"
 tools=("$HOME/.claude:$HOME/.claude/skills" "$HOME/.codex:$HOME/.agents/skills")
 
 mode="install"
